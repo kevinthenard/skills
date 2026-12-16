@@ -1,6 +1,6 @@
 # skills
 
-Skills d'agent (format `SKILL.md`) pour le développement front-end : accessibilité, sécurité, qualité de code, performance et SEO. Pensés pour Claude Code, Cursor, Codex et les autres agents compatibles avec le format ouvert Agent Skills.
+Skills d'agent (format `SKILL.md`) pour le développement front-end : accessibilité, sécurité, qualité de code, performance, SEO, GEO et WordPress. Pensés pour Claude Code, Cursor, Codex et les autres agents compatibles avec le format ouvert Agent Skills.
 
 Rédigés en français, par [Kevin Thenard](https://kevin.thenard.fr), à partir de projets réels (React, TypeScript, Next.js, WordPress / WooCommerce).
 
@@ -15,6 +15,9 @@ Rédigés en français, par [Kevin Thenard](https://kevin.thenard.fr), à partir
 | [`qualite-code-frontend`](skills/qualite-code-frontend) | TypeScript, React, SCSS BEM, tests, lint, hygiène du dépôt, Git, revue de code. |
 | [`performance-frontend`](skills/performance-frontend) | Core Web Vitals, bundle, images, polices, scripts tiers, cache, budget de performance. |
 | [`seo-frontend`](skills/seo-frontend) | SEO technique : metadata API, canonical, indexation, données structurées, redirections. |
+| [`seo-reseaux-sociaux`](skills/seo-reseaux-sociaux) | Aperçus de partage : Open Graph, X / Twitter Cards, LinkedIn, images, cache des plateformes. |
+| [`geo-moteurs-ia`](skills/geo-moteurs-ia) | Visibilité dans les moteurs de réponse IA : robots IA dans `robots.txt`, lisibilité, contenu citable, `llms.txt`, mesure. |
+| [`wordpress-woocommerce`](skills/wordpress-woocommerce) | WordPress et WooCommerce : thème, plugin, sécurité, contenu Gutenberg scripté, RGPD, performance, mise en production. |
 | [`ai-ignore`](skills/ai-ignore) | Directives `@ai-ignore-start`, `@ai-ignore-end`, `@ai-ignore-entire-file` : zones que l'agent ne modifie pas. |
 | [`kt-image-optimizer`](skills/kt-image-optimizer) | Skill de projet pour le plugin WordPress KT Image Optimizer. |
 

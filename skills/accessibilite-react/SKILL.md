@@ -44,6 +44,30 @@ Pour chaque composant retenu :
 - Ne pas remplacer un composant uniquement pour satisfaire une règle de lint mal configurée.
 - Ne pas ajouter une nouvelle bibliothèque d'UI quand une solution adaptée existe déjà.
 
+### Tailwind CSS (cas fréquent) et autres systèmes
+
+**Tailwind CSS** est un moteur de classes utilitaires, pas un système de composants : il ne garantit **aucune** accessibilité. Chaque classe est un choix de style que le développeur doit contrôler.
+
+| Besoin | Pratique |
+|---|---|
+| Focus visible | `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-<couleur>` (ou `ring`). Jamais de suppression du contour sans remplacement visible. |
+| Supprimer le contour par défaut | Tailwind v4 : `outline-none` supprime vraiment le contour ; `outline-hidden` le masque sauf en mode contraste élevé (forced colors), ce que l'ancien `outline-none` de la v3 faisait. Lors d'une migration v3 → v4, remplacer `outline-none` par `outline-hidden` et ajouter un style de focus visible. |
+| Texte réservé aux lecteurs d'écran | `sr-only` (annule avec `not-sr-only`). Pour un bouton-icône : `<span class="sr-only">Fermer</span>` ou `aria-label`. Pas `hidden` ni `invisible`, qui retirent aussi le texte de l'arbre d'accessibilité. |
+| Animation | `motion-safe:` pour n'animer que si l'utilisateur ne demande pas de réduction, ou `motion-reduce:` pour la couper (`motion-reduce:transition-none motion-reduce:animate-none`). |
+| Mode contraste élevé | variante `forced-colors:` pour ajuster bordures et icônes qui disparaissent (`forced-colors:border`). |
+| États ARIA | variantes `aria-expanded:`, `aria-selected:`, `aria-current:`, `aria-disabled:`, ou `data-[state=open]:` : le style doit **suivre** l'attribut, pas l'inverse. |
+| Cibles tactiles et souris | Au moins 24 × 24 px (WCAG 2.2, 2.5.8) : `size-6` = 24 px, `min-h-6 min-w-6` ; viser 44 px (`size-11`) pour les contrôles principaux. |
+| Taille du texte | Unités relatives (`text-sm`, `text-base`) ; éviter les tailles arbitraires en pixels (`text-[11px]`) qui ne suivent pas le réglage du navigateur, et les hauteurs fixes qui coupent le texte agrandi. |
+| Survol | Dans Tailwind v4, `hover:` ne s'applique que sur les appareils qui gèrent le survol. Ne jamais cacher une information ou une action **uniquement** derrière `hover:` ; doubler par `focus-visible:` et `group-focus-within:`. |
+| Désactivé | `disabled:` s'applique à l'attribut `disabled` ; `pointer-events-none` n'empêche pas l'activation au clavier. |
+| Contraste | Les palettes par défaut ne garantissent rien (par exemple un gris clair sur fond blanc échoue facilement). Calculer chaque couple de couleurs : 4,5:1 (texte), 3:1 (grand texte, composants d'interface). |
+| Liens et boutons | Un lien ne se distingue pas par la seule couleur (`underline`), et son état focus est visible. |
+| Ordre visuel | `order-*`, `flex-row-reverse`, `absolute` changent l'ordre à l'écran sans changer l'ordre du DOM : le focus suit le DOM. Garder les deux cohérents. |
+
+Avec **shadcn/ui** (composants copiés dans le projet, construits sur Radix UI) : le code est le vôtre, donc la responsabilité aussi. Après chaque ajout ou mise à jour d'un composant (`components/ui/*`), contrôler le DOM rendu, les libellés des boutons-icônes, le focus des modales et des menus, et ne pas retirer les attributs ARIA que Radix pose. Headless UI, Radix et React Aria gèrent clavier et focus ; **le style et les libellés restent à vérifier**.
+
+**Material Design** (Google) et **Vitamin** (système de design de Decathlon) sont des pistes de référence plutôt que des garanties : Material fournit des principes d'accessibilité et des composants, Vitamin des composants CSS et des jetons de design (paquet `@vtmn/css`). La version actuelle de Vitamin ne reçoit plus que des correctifs : vérifier son état avant de l'adopter sur un nouveau projet. Dans les deux cas, appliquer la même règle : contrôler le DOM rendu, le nom accessible, le clavier et le contraste dans **votre** thème, pas dans la démonstration de l'éditeur.
+
 ## 3. Sémantique HTML et ARIA
 
 - Éléments natifs d'abord : `button` pour une action, `a` avec `href` pour une navigation.

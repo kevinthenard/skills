@@ -17,6 +17,9 @@ Le RGAA (Référentiel général d'amélioration de l'accessibilité) est la mé
 |---|---|
 | `references/criteres.md` | Toujours, pour citer l'intitulé exact et le critère WCAG associé. 106 critères. |
 | `references/tests.md` | Pour trancher un cas limite : conditions exactes de chaque test (258 tests). Ne pas le charger en entier, chercher le critère concerné (`grep "^### Critère 11.1"`). |
+| `references/rgaa-5-transition.md` | Dès qu'il est question du RGAA 5, des points bloquants, de WCAG 2.2 ou d'une déclaration à venir. Document provisoire, non officiel. |
+| `references/grille-audit-rgaa-4.1.2.csv` | Pour démarrer un audit : grille vierge, une ligne par critère. |
+| `scripts/generer_references.py` | À la publication du RGAA 5 : régénère `criteres.md`, `tests.md` et la grille depuis le JSON officiel. |
 
 Ne jamais citer un numéro de critère de mémoire : le vérifier dans `references/criteres.md`.
 

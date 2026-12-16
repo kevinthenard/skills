@@ -127,12 +127,35 @@ Règles :
 - Migration ou refonte : **cartographier chaque ancienne URL vers sa nouvelle** (fichier CSV `ancienne;nouvelle;code`), tester les redirections avant la bascule, soumettre le nouveau sitemap, surveiller l'indexation et les erreurs 404 pendant plusieurs semaines. Un fichier de redirections vide ou incomplet est un risque de perte de trafic.
 - Rendre le contenu **sans JavaScript** quand le front est headless : le front Next.js doit exposer le même contenu que l'ancienne page WordPress.
 
-## Fichiers d'aide aux robots
+## Fichiers de découverte
 
-- `robots.txt` : `User-agent: *`, `Allow: /` (ou règles ciblées), `Sitemap: https://…/sitemap.xml`.
-- `humans.txt` (crédits) : facultatif, sans effet SEO.
-- `llms.txt` : proposition de fichier décrivant le site aux modèles de langage ; **aucun effet démontré** sur le classement. À traiter comme un complément facultatif, jamais comme une priorité.
+À la racine du site, servis en `text/plain` (ou le type indiqué), en 200, sans redirection :
+
+| Fichier | Rôle | Effet SEO |
+|---|---|---|
+| `robots.txt` | Règles d'**exploration** par robot, et `Sitemap:` | Contrôle l'exploration, pas l'indexation. |
+| `sitemap.xml` | URL canoniques, indexables, en 200, avec vraies dates `lastmod` | Aide la découverte. |
+| `/.well-known/security.txt` | Contact pour signaler une faille (RFC 9116 : `Contact:`, `Expires:`) | Aucun ; utile à la sécurité (voir `securite-frontend`). |
+| `humans.txt` | Crédits : auteur, outils, date de mise à jour | Aucun. Facultatif ; ne pas y mettre de données personnelles que l'on ne veut pas publier. |
+| `llms.txt` | Résumé du site en Markdown pour les modèles de langage | **Aucun effet démontré** ; voir `geo-moteurs-ia`. |
+| `manifest.webmanifest` | Nom, couleurs et icônes de l'application | Aucun sur le classement. |
+
+`robots.txt` :
+
+```txt
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://exemple.fr/sitemap.xml
+```
+
+- **Robots d'IA** : chaque robot (entraînement, recherche, déclenché par l'utilisateur) se règle séparément ; le choix est une décision du propriétaire, détaillée dans `geo-moteurs-ia`. Ne pas bloquer par réflexe : bloquer un robot de recherche IA retire le site des réponses de l'assistant concerné.
+- Next.js : `app/robots.ts` et `app/sitemap.ts` (ou fichiers statiques dans `public/`). `humans.txt` et `security.txt` : fichiers statiques dans `public/` ou `public/.well-known/`.
+- WordPress : ces fichiers sont souvent générés à la volée par une extension ou le thème ; lire le fichier **servi** (`curl -s https://site/robots.txt`), pas seulement celui du dépôt.
 - Ne jamais lister dans `robots.txt` des chemins que l'on veut cacher : le fichier est public.
+- Réseaux sociaux et aperçus de lien : voir `seo-reseaux-sociaux`.
 
 ## Pièges fréquents
 
