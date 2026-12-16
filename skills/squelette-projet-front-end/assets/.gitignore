@@ -1,0 +1,28 @@
+# Dépendances et sorties de build
+node_modules/
+dist/
+.cache/
+.parcel-cache/
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tests et rapports
+playwright-report/
+test-results/
+coverage/
+
+# Journaux
+*.log
+npm-debug.log*
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

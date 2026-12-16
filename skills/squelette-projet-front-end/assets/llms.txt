@@ -1,0 +1,12 @@
+# [Nom du site]
+
+> [Résumé en une ou deux phrases : ce que fait le site, pour qui.]
+
+## Pages principales
+
+- [Accueil](https://[domaine-à-compléter]/): [description courte]
+- [Page 2](https://[domaine-à-compléter]/[chemin]): [description courte]
+
+## À propos
+
+- [Contact](https://[domaine-à-compléter]/[chemin]): [description courte]

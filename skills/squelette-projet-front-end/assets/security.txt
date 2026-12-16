@@ -1,0 +1,6 @@
+# À servir en HTTPS à /.well-known/security.txt (RFC 9116)
+Contact: mailto:[adresse-à-compléter]
+Expires: [AAAA-MM-JJT00:00:00.000Z, au plus un an]
+Preferred-Languages: fr, en
+Canonical: https://[domaine-à-compléter]/.well-known/security.txt
+# Policy: https://[domaine-à-compléter]/[page-à-compléter]

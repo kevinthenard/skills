@@ -1,0 +1,12 @@
+/* ÉQUIPE */
+Auteur : [à compléter]
+Site : [à compléter]
+Lieu : [à compléter, facultatif]
+
+/* REMERCIEMENTS */
+[à compléter, facultatif]
+
+/* SITE */
+Dernière mise à jour : [JJ/MM/AAAA]
+Langue : [fr]
+Outils : [à compléter, ex. HTML, Sass, TypeScript]

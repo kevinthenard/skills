@@ -1,6 +1,6 @@
 # skills
 
-Skills d'agent (format `SKILL.md`) pour le développement front-end : accessibilité, sécurité, qualité de code, performance, SEO, GEO et WordPress. Pensés pour Claude Code, Cursor, Codex et les autres agents compatibles avec le format ouvert Agent Skills.
+Skills d'agent (format `SKILL.md`) pour le développement front-end : accessibilité, sécurité, qualité de code, performance, SEO, GEO, RGPD, Docker et WordPress. Pensés pour Claude Code, Cursor, Codex et les autres agents compatibles avec le format ouvert Agent Skills.
 
 Rédigés en français, par [Kevin Thenard](https://kevin.thenard.fr), à partir de projets réels (React, TypeScript, Next.js, WordPress / WooCommerce).
 
@@ -18,6 +18,10 @@ Rédigés en français, par [Kevin Thenard](https://kevin.thenard.fr), à partir
 | [`seo-reseaux-sociaux`](skills/seo-reseaux-sociaux) | Aperçus de partage : Open Graph, X / Twitter Cards, LinkedIn, images, cache des plateformes. |
 | [`geo-moteurs-ia`](skills/geo-moteurs-ia) | Visibilité dans les moteurs de réponse IA : robots IA dans `robots.txt`, lisibilité, contenu citable, `llms.txt`, mesure. |
 | [`wordpress-woocommerce`](skills/wordpress-woocommerce) | WordPress et WooCommerce : thème, plugin, sécurité, contenu Gutenberg scripté, RGPD, performance, mise en production. |
+| [`compatibilite-navigateurs`](skills/compatibilite-navigateurs) | Compatibilité navigateurs en environnement d'entreprise : versions et canaux **Edge**, Baseline, browserslist, WebView2, transitions de version, rapport. |
+| [`rgpd-global`](skills/rgpd-global) | RGPD pour le développement : bases légales, minimisation, durées, droits, cookies et mesure d'audience, sous-traitants, violations. Pas un avis juridique. |
+| [`docker-dev-local`](skills/docker-dev-local) | Environnement de développement local sous Docker pour un front-end sans framework : Compose, nginx, outils Node, rechargement, tests. |
+| [`squelette-projet-front-end`](skills/squelette-projet-front-end) | Squelette d'un nouveau projet : arborescence, `robots.txt`, `humans.txt`, `security.txt`, `llms.txt`, manifest, `.editorconfig`, `.gitignore`, `README`, `AGENTS.md`. |
 | [`ai-ignore`](skills/ai-ignore) | Directives `@ai-ignore-start`, `@ai-ignore-end`, `@ai-ignore-entire-file` : zones que l'agent ne modifie pas. |
 
 Chaque skill est autonome. Ils se renvoient les uns aux autres quand c'est utile (par exemple, `accessibilite-react` s'appuie sur `accessibilite-rgaa` pour les numéros de critères).

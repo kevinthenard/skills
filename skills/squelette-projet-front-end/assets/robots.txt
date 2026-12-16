@@ -1,0 +1,19 @@
+# robots.txt : à adapter. Les robots le respectent par politesse, ce n'est pas un contrôle d'accès.
+# Ne jamais y lister de chemin secret.
+
+User-agent: *
+Allow: /
+# Disallow: /[chemin-à-compléter]/
+
+# Robots d'IA : décision du propriétaire du site, voir le skill geo-moteurs-ia.
+# Exemple : refuser l'entraînement tout en restant cité dans les réponses.
+# User-agent: GPTBot
+# Disallow: /
+# User-agent: ClaudeBot
+# Disallow: /
+# User-agent: Google-Extended
+# Disallow: /
+# User-agent: Applebot-Extended
+# Disallow: /
+
+Sitemap: https://[domaine-à-compléter]/sitemap.xml
