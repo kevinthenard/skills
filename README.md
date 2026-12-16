@@ -19,7 +19,6 @@ Rédigés en français, par [Kevin Thenard](https://kevin.thenard.fr), à partir
 | [`geo-moteurs-ia`](skills/geo-moteurs-ia) | Visibilité dans les moteurs de réponse IA : robots IA dans `robots.txt`, lisibilité, contenu citable, `llms.txt`, mesure. |
 | [`wordpress-woocommerce`](skills/wordpress-woocommerce) | WordPress et WooCommerce : thème, plugin, sécurité, contenu Gutenberg scripté, RGPD, performance, mise en production. |
 | [`ai-ignore`](skills/ai-ignore) | Directives `@ai-ignore-start`, `@ai-ignore-end`, `@ai-ignore-entire-file` : zones que l'agent ne modifie pas. |
-| [`kt-image-optimizer`](skills/kt-image-optimizer) | Skill de projet pour le plugin WordPress KT Image Optimizer. |
 
 Chaque skill est autonome. Ils se renvoient les uns aux autres quand c'est utile (par exemple, `accessibilite-react` s'appuie sur `accessibilite-rgaa` pour les numéros de critères).
 

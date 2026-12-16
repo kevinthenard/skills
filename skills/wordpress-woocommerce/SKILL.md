@@ -5,7 +5,7 @@ description: Développer, sécuriser et maintenir un site WordPress / WooCommerc
 
 # WordPress et WooCommerce
 
-Guide de travail pour un site WordPress ou une boutique WooCommerce, issu de projets réels : un thème de boutique (PHP 8.2, MariaDB 10.11, Docker, contenu Gutenberg généré par scripts) et un plugin open source (espace de noms PHP, interface TypeScript, tests Jest et Playwright).
+Guide de travail pour un site WordPress ou une boutique WooCommerce, issu de projets réels : un thème de boutique (PHP 8.2, MariaDB 10.11, Docker, contenu Gutenberg généré par scripts) et un plugin WordPress (espace de noms PHP, interface TypeScript, tests Jest et Playwright).
 
 Règle d'or : **lire le projet avant d'écrire**. Chaque dépôt WordPress a ses conventions (préfixes, indentation, ce qui est versionné). Lire `AGENTS.md`, `README`, `.gitignore` et un fichier voisin de celui qu'on modifie, puis **suivre ce fichier** plutôt qu'une règle générale.
 
@@ -22,7 +22,7 @@ Règle d'or : **lire le projet avant d'écrire**. Chaque dépôt WordPress a ses
 
 ## 2. Thème et plugin : conventions
 
-- **Tout est préfixé** : fonctions (`louv_…`, `ktio_…`), options, hooks personnalisés, classes CSS (BEM préfixé), noms de transients. Ou un espace de noms PHP pour un plugin (`KevinThenard\ImageOptimizer`).
+- **Tout est préfixé** : fonctions (`mon_theme_…`, `mon_plugin_…`), options, hooks personnalisés, classes CSS (BEM préfixé), noms de transients. Ou un espace de noms PHP pour un plugin (`Vendeur\NomDuPlugin`).
 - Pas de logique dans les gabarits : fonctions et classes dans `inc/` ou `src/`, gabarits en affichage.
 - **Crochets, pas de modification du cœur ni des plugins tiers** : `add_action`, `add_filter`, thème enfant ou thème autonome.
 - Un fragment non filtrable (en-tête, pied de page d'un thème tiers) se capture avec `ob_start()` / `ob_get_clean()` puis se corrige par un filtre maison ; le commenter, c'est un arbitrage.
@@ -98,7 +98,7 @@ Quand un site génère ses pages par scripts (modèle utile pour un site reprodu
 - **Requêtes** : `WP_Query` avec `no_found_rows => true` si pas de pagination, `fields => 'ids'` si seuls les identifiants servent, `posts_per_page` borné ; jamais de requête dans une boucle (N+1) ; `update_post_meta_cache` et `update_post_term_cache` désactivés quand ils ne servent pas.
 - **Cache objet** (transients, `wp_cache_get/set`) pour ce qui coûte cher ; invalider à la modification.
 - Scripts et styles : `wp_enqueue_*` avec versions, `defer` ou `async` (`strategy`), chargés **seulement sur les pages concernées** (`is_product()`, `is_cart()`…) ; supprimer les scripts WooCommerce sur les pages qui n'en ont pas besoin, avec prudence.
-- Images : WebP ou AVIF, dimensions déclarées, `srcset`, `loading="lazy"` sous la ligne de flottaison, pas d'image d'origine de plusieurs Mo ; voir `kt-image-optimizer`.
+- Images : WebP ou AVIF, dimensions déclarées, `srcset`, `loading="lazy"` sous la ligne de flottaison, pas d'image d'origine de plusieurs Mo.
 - Désactiver `wp-embed`, emojis, `xmlrpc.php` s'ils ne servent pas.
 - Base : surveiller `autoload` des options, révisions illimitées, transients expirés, journaux d'extensions.
 
@@ -144,7 +144,7 @@ Une rafale de requêtes vers un hébergeur mutualisé peut **faire bannir l'adre
 ```
 [CRITIQUE] Route REST d'écriture sans contrôle de droits
 Preuve : register_rest_route(...) avec 'permission_callback' => '__return_true' (inc/api.php:42).
-Impact : n'importe quel visiteur peut modifier l'option ktio_settings.
+Impact : n'importe quel visiteur peut modifier l'option mon_plugin_settings.
 Correctif : permission_callback vérifiant current_user_can('manage_options') et un nonce REST.
 Vérification : requête sans authentification → 401 ou 403.
 ```

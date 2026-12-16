@@ -68,7 +68,7 @@ Décomposer : TTFB → délai de découverte de la ressource → durée de tél�
 - **`next/image`** : `sizes` toujours renseigné pour les images responsives (sinon le navigateur télécharge la plus grande), `quality` raisonnable, `placeholder="blur"` optionnel, `alt` obligatoire. Hors Next : `srcset` + `sizes` + `<picture>`.
 - Redimensionner à la taille d'affichage × 2 au maximum (écrans denses). Une photo de 4000 px affichée à 400 px est un gaspillage.
 - `loading="lazy"` sous la ligne de flottaison, `decoding="async"`, et **pas** de lazy sur l'image LCP.
-- Pour un site WordPress ou WooCommerce : convertir en WebP à l'envoi, générer les tailles intermédiaires, compresser sans perte visible, ne pas servir l'original (voir le skill `kt-image-optimizer`).
+- Pour un site WordPress ou WooCommerce : convertir en WebP à l'envoi, générer les tailles intermédiaires, compresser sans perte visible, ne pas servir l'original.
 - Cible de poids : image de contenu < 100 Ko, héros < 200 Ko, quand c'est compatible avec la qualité.
 
 ## Polices
